@@ -1,0 +1,160 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para ti ❤️</title>
+  <style>
+    body { margin:0; height:100vh; overflow:hidden; font-family:Arial; background:black; color:white; display:flex; justify-content:center; align-items:center; }
+    canvas { position:absolute; top:0; left:0; }
+
+    .card {
+      position:relative; z-index:2; background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(15px); border-radius:25px; padding:25px;
+      max-width:700px; text-align:center;
+      box-shadow:0 0 60px rgba(255,0,100,0.6);
+      animation:float 4s ease-in-out infinite;
+    }
+
+    .nombre { font-size:2.5em; color:#ff4e8a; text-shadow:0 0 20px #ff4e8a; animation:glow 2s infinite alternate; }
+
+    .polaroids { position:relative; height:220px; margin:15px 0; }
+
+    .polaroids img {
+      position:absolute; width:140px; height:180px; object-fit:cover;
+      background:white; padding:10px; box-shadow:0 10px 20px rgba(0,0,0,0.5);
+      border-radius:10px; transition:transform 0.5s, z-index 0.5s; cursor:pointer;
+      filter: brightness(1.3) contrast(1.1);
+    }
+
+    .polaroids img:hover { transform:scale(1.2) rotate(0deg); z-index:5; }
+
+    .img1 { left:10%; transform:rotate(-10deg); }
+    .img2 { left:35%; transform:rotate(8deg); }
+    .img3 { left:60%; transform:rotate(-5deg); }
+
+    h1 { font-size:1.8em; color:#ff4e8a; }
+    p { font-size:1.05em; line-height:1.5; white-space:pre-line; }
+
+    .heart { font-size:50px; animation:beat 1s infinite; }
+
+    button {
+      margin-top:10px; padding:10px 18px; border:none; border-radius:12px;
+      background:#ff4e8a; color:white; cursor:pointer;
+      box-shadow:0 0 15px #ff4e8a; transition:transform 0.2s;
+    }
+
+    button:hover { transform:scale(1.1); }
+
+    .final { display:none; margin-top:15px; font-size:1.2em; animation:fadeIn 2s forwards; }
+
+    /* LIGHTBOX */
+    .lightbox {
+      position:fixed; top:0; left:0; width:100%; height:100%;
+      background:rgba(0,0,0,0.9); display:none; justify-content:center; align-items:center;
+      z-index:999;
+    }
+
+    .lightbox img {
+      max-width:90%; max-height:90%; border-radius:15px;
+      box-shadow:0 0 40px rgba(255,255,255,0.3);
+      animation:zoomIn 0.3s ease;
+    }
+
+    @keyframes zoomIn {
+      from { transform:scale(0.7); opacity:0; }
+      to { transform:scale(1); opacity:1; }
+    }
+
+    @keyframes glow { from{ text-shadow:0 0 10px #ff4e8a;} to{ text-shadow:0 0 30px #ff4e8a,0 0 60px #ff4e8a;} }
+    @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+    @keyframes beat {0%,100%{transform:scale(1);}50%{transform:scale(1.2);} }
+    @keyframes float {0%{transform:translateY(0);}50%{transform:translateY(-10px);}100%{transform:translateY(0);} }
+  </style>
+</head>
+<body>
+
+<canvas id="rain"></canvas>
+
+<div class="card">
+  <div class="heart">❤️</div>
+  <div class="nombre">SHECCID 💖</div>
+
+  <div class="polaroids">
+    <img src="imagenes/arte.jpg.jpeg" class="img1" onclick="abrir(this.src)">
+    <img src="imagenes/nosotros1.jpg.jpeg" class="img2" onclick="abrir(this.src)">
+    <img src="c:\Users\JHONNY\Desktop\cumple_sheccid\imagenes\nosotros2.jpg.jpeg" class="img3" onclick="abrir(this.src)">
+  </div>
+
+  <h1>¡Feliz cumpleaños! 🎂</h1>
+  <p id="texto"></p>
+  <button onclick="iniciar()">Tócame 💌</button>
+
+  <div id="final" class="final">
+    💍 ¿Quieres estar conmigo para siempre?
+    <br><br>
+    <button onclick="respuesta()">Sí 💖</button>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox" onclick="cerrar()">
+  <img id="imgGrande">
+</div>
+
+<audio id="musica" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const musica = document.getElementById("musica");
+
+  const mensaje = `Hoy celebro tu vida y agradezco al destino por el día en que llegaste a rescatarme de esa tristeza profunda.\n\nGracias por no rendirte conmigo, por seguir conquistándome y por llenar cada vacío de mi alma con tu amor.\nNunca voy a olvidar nuestro primer beso, ni los nervios en tu mirada.\n\nEres mi primera vez en todo lo importante y quiero que seas la última en mi vida.\n\nTe amo con todo mi corazón ❤️`;
+
+  let i = 0;
+  function escribir() {
+    if (i < mensaje.length) {
+      document.getElementById("texto").innerHTML += mensaje.charAt(i);
+      i++;
+      setTimeout(escribir, 25);
+    } else {
+      setTimeout(()=> document.getElementById("final").style.display="block",1500);
+    }
+  }
+
+  function iniciar(){ musica.play(); escribir(); }
+  function respuesta(){ alert('Sabía que dirías que sí 😏❤️'); }
+
+  // LIGHTBOX FUNCIONES
+  function abrir(src){
+    document.getElementById("lightbox").style.display = "flex";
+    document.getElementById("imgGrande").src = src;
+  }
+
+  function cerrar(){
+    document.getElementById("lightbox").style.display = "none";
+  }
+
+  // LLUVIA CORAZONES
+  const canvas = document.getElementById('rain');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const hearts = "❤";
+  const fontSize = 20;
+  const columns = canvas.width / fontSize;
+  const drops = Array(Math.floor(columns)).fill(1);
+
+  function draw(){
+    ctx.fillStyle = "rgba(0,0,0,0.05)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle = "#ff4e8a";
+    ctx.font = fontSize + "px Arial";
+
+    for(let i=0;i<drops.length;i++){
+      ctx.fillText(hearts,i*fontSize,drops[i]*fontSize);
+      if(drops[i]*fontSize>canvas.height && Math.random()>0.975) drops[i]=0;
+      drops[i]++;
+    }
+  }
+
+  setInterval(draw,50);
+</script>
